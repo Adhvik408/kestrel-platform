@@ -1,0 +1,31 @@
+{
+  "event_fields": 20,
+  "targeted_value_rate": 0.3,
+  "previously_shipped": [
+    {
+      "rule_id": "rule-0280",
+      "template": "T7",
+      "criteria": {
+        "f02": "m-0280-f02",
+        "f05": "m-0280-f05"
+      }
+    },
+    {
+      "rule_id": "rule-0281",
+      "template": "T7",
+      "criteria": {
+        "f01": "m-0281-f01",
+        "f03": "m-0281-f03"
+      }
+    },
+    {
+      "rule_id": "rule-0282",
+      "template": "T7",
+      "criteria": {
+        "f04": "m-0282-f04",
+        "f07": "m-0282-f07",
+        "f09": "m-0282-f09"
+      }
+    }
+  ]
+}

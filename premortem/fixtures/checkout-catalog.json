@@ -1,0 +1,17 @@
+{
+  "description": "Order bodies for load runs: SKUs with unit prices, currencies and line counts seen at the storefront.",
+  "max_lines": 3,
+  "max_quantity": 3,
+  "customers": 500,
+  "currencies": ["USD", "EUR", "GBP", "AUD"],
+  "skus": [
+    { "sku": "KST-1001", "unit_price": 18.5 },
+    { "sku": "KST-1002", "unit_price": 42.0 },
+    { "sku": "KST-1003", "unit_price": 7.25 },
+    { "sku": "KST-2001", "unit_price": 129.0 },
+    { "sku": "KST-2002", "unit_price": 64.9 },
+    { "sku": "KST-3001", "unit_price": 3.99 },
+    { "sku": "KST-3002", "unit_price": 11.0 },
+    { "sku": "KST-4001", "unit_price": 249.0 }
+  ]
+}

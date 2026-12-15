@@ -1,0 +1,9 @@
+{
+  "table": "features",
+  "databases": ["default", "r0"],
+  "column_prefix": "f_",
+  "types": ["float", "text", "int"],
+  "other_tables": {
+    "default": { "request_log": 12, "user_profile": 8 }
+  }
+}

@@ -1,0 +1,44 @@
+# Premortem system map for kestrel-platform.
+# Premortem reads this file (and the premortem/ rig) from the default branch only, so a pull request
+# cannot remap itself. Each system lists the paths it covers, the probe that wires its components
+# together, the parameters the probe accepts, the service-level objectives a run is held to, and the
+# settings (values in the system's own config files) a suggested fix may change.
+# A parameter with `context` is filled from an operating condition found in Jira, JSM or Confluence;
+# without context it keeps its default.
+
+systems:
+  features:
+    paths: [features/]
+    probe: premortem/features.probe.js
+    params:
+      feature_columns: { default: 140, unit: columns }
+    slos:
+      features_loaded: { metric: loaded_entries, op: ">=", value: 1 }
+    settings:
+      max_features: { file: features/edge/config.json, path: max_features, type: number, description: "Feature slots the edge loader allocates when it starts" }
+      collapse_same_name: { file: features/builder/config.json, path: collapse_same_name, type: boolean, description: "Whether the builder writes one entry per column name" }
+    context:
+      jira_labels: [kestrel-features]
+      confluence_labels: [kestrel-features]
+
+  checkout:
+    paths: [checkout/]
+    probe: premortem/checkout.probe.js
+    params:
+      peak_rps: { default: 10, unit: req/s, context: peak load }
+      duration_s: { default: 6, unit: s }
+    slos:
+      order_success_rate: { metric: success_rate, op: ">=", value: 0.99 }
+      order_p99_latency: { metric: p99_latency_ms, op: "<=", value: 1000 }
+    context:
+      jira_labels: [kestrel-checkout]
+      confluence_labels: [kestrel-checkout]
+
+  rules:
+    paths: [rules/]
+    probe: premortem/rules.probe.js
+    params:
+      events: { default: 50, unit: events }
+    context:
+      jira_labels: [kestrel-rules]
+      confluence_labels: [kestrel-rules]

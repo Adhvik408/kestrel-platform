@@ -1,0 +1,7 @@
+{
+  "name": "kestrel-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kestrel platform services. ES modules only, no dependencies.",
+  "type": "module"
+}

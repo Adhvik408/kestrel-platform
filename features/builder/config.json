@@ -1,0 +1,5 @@
+{
+  "principal": "svc_feature_reader",
+  "table": "features",
+  "collapse_same_name": false
+}
