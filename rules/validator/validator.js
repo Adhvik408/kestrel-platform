@@ -17,7 +17,7 @@ export function validateRules(rules, templates, { checkInterpreterInputs = false
     const tooFar = fieldsOf(rule).filter((f) => fieldSlot(f) >= limit);
     if (tooFar.length) {
       rejected.push(rule.rule_id);
-      notes.push(`${rule.rule_id}: fields ${tooFar.join(", ")} beyond ${limit}`);
+      notes.push(`${rule.rule_id}: fields ${tooFar.join(", ")} are beyond the ${limit} fields allowed`);
     }
   }
   return { checked: rules.length, rejected, notes };

@@ -13,5 +13,10 @@
     "rule_id": "rule-0282",
     "template": "T7",
     "criteria": { "f04": "m-0282-f04", "f07": "m-0282-f07", "f09": "m-0282-f09" }
+  },
+  {
+    "rule_id": "rule-0291",
+    "template": "T7",
+    "criteria": { "f02": "m-0291-f02", "f05": "m-0291-f05" }
   }
 ]
