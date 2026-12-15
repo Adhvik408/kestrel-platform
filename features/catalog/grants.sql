@@ -4,6 +4,8 @@
 
 -- Feature builder
 GRANT SELECT ON default.* TO svc_feature_reader;
+-- Shard replicas: explicit grants so per-principal query limits and audit logging apply.
+GRANT SELECT ON r0.* TO svc_feature_reader;
 
 -- Admin console (read-only views of every database)
 GRANT SELECT ON default.* TO svc_admin_console;
