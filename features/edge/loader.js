@@ -21,7 +21,7 @@ export function loadFeatureFile(file, config) {
 /** max_features from the edge config. */
 function maxFeatures({ max_features }) {
   if (!Number.isInteger(max_features) || max_features < 0) {
-    throw new Error(`max_features must be a whole number, got ${JSON.stringify(max_features)}`);
+    throw new Error(`features/edge/config.json: max_features must be a non-negative integer, got ${JSON.stringify(max_features)}`);
   }
   return max_features;
 }
