@@ -1,11 +1,14 @@
-// Stand-ins for the platform's shared service clients that the rig models. Each call answers after its
-// recorded latency, jittered by +/- `jitter` with the run's seeded random, on the loop's timers.
-// They return plain data and keep counts; they make no judgement about the calls they receive.
+// Stand-ins for the platform's shared service clients. Every call answers after its recorded latency
+// in the fixture, jittered by +/- `jitter` with the run's seeded random, on the loop's timers. The same
+// mechanism serves every client: what a call costs comes from the fixture, never from this file.
+// Stand-ins return plain data and keep counts; they make no judgement about the calls they receive.
 //
-// A client the rig has no model for (a name the services ask their deps for that is not listed here),
-// or a method of a modelled client that has no recording, gets a generic stand-in: it answers after the
-// fixture's `default` latency with no value. The rig counts those calls and names them, so a run says
-// what it could not model.
+// Return values: the clients the base services read a value from (pricing, ledger) compute one from
+// the catalog. Any other call answers with no value.
+//
+// A call with no recorded latency answers after the fixture's `default` latency. The rig counts those
+// calls and names them (a whole client, "audit", or one method, "ledger.refund"), so a run says what
+// it could not model.
 
 export function createDownstream({ timers, random, latency, catalog }) {
   const calls = {};
@@ -43,26 +46,26 @@ export function createDownstream({ timers, random, latency, catalog }) {
     ledger: {
       confirm: (entry) => call("ledger.confirm", () => ({ confirmationId: `c-${++next}`, orderId: entry.orderId })),
     },
-    inventory: {
-      reserve: (items) => call("inventory.reserve", () => ({ reservationId: `r-${++next}`, lines: items.length })),
-    },
   };
 
   // Names that are never a client: promise and JSON hooks, and Object.prototype's own members.
   const notAClient = (key) => typeof key !== "string" || key === "then" || key === "toJSON" || key in Object.prototype;
 
-  // Calls the rig cannot model answer after the default latency with no value, and are named: a whole
-  // client ("audit") or one method of a modelled client ("ledger.refund").
+  // Any other call answers with no value after its recorded latency. A call with no recording answers
+  // after the default latency and is named: a whole client ("audit") or one method ("ledger.refund").
   const unmodelledNames = new Set();
   const standInMethods = new Map(); // "client.method" -> function
   let standInCalls = 0;
   function standInMethod(client, method, name) {
     const key = `${client}.${method}`;
     if (!standInMethods.has(key)) {
+      const recorded = Object.prototype.hasOwnProperty.call(latency.calls, key) ? latency.calls[key] : undefined;
       standInMethods.set(key, () => {
-        standInCalls += 1;
-        unmodelledNames.add(name);
-        return call(key, () => undefined, latency.default);
+        if (!recorded) {
+          standInCalls += 1;
+          unmodelledNames.add(name);
+        }
+        return call(key, () => undefined, recorded ?? latency.default);
       });
     }
     return standInMethods.get(key);
@@ -84,7 +87,9 @@ export function createDownstream({ timers, random, latency, catalog }) {
         new Proxy({}, {
           get(t, method, receiver) {
             if (notAClient(method)) return Reflect.get(t, method, receiver);
-            return standInMethod(client, method, client);
+            // A client with recordings is named by method; one with none, by its own name.
+            const known = Object.keys(latency.calls).some((k) => k.startsWith(`${client}.`));
+            return standInMethod(client, method, known ? `${client}.${method}` : client);
           },
         }),
       );

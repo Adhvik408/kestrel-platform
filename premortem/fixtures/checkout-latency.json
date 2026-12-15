@@ -1,5 +1,5 @@
 {
-  "description": "Client-side latency of the platform's shared service clients (median, ms), as a calling service sees them including serialisation, from the client latency dashboards. Each call in a run is jittered uniformly by +/- jitter. The rig models some of these clients; any other call, recorded here or not, answers after the default latency.",
+  "description": "Client-side latency of the platform's shared service clients (median, ms), as a calling service sees them including serialisation, from the client latency dashboards. Each call in a run is jittered uniformly by +/- jitter. A call with no entry here answers after the default latency.",
   "jitter": 0.25,
   "default": { "ms": 20 },
   "calls": {
