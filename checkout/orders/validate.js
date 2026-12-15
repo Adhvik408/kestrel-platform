@@ -33,7 +33,7 @@ export function validateOrder(request) {
   const lines = items.map((item) => {
     if (!item || typeof item.sku !== "string" || !SKU.test(item.sku)) throw new OrderRejected(`bad sku ${item && item.sku}`);
     if (!Number.isInteger(item.quantity) || item.quantity < 1 || item.quantity > MAX_QUANTITY) {
-      throw new OrderRejected(`bad quantity for ${item.sku}`);
+      throw new OrderRejected(`quantity for ${item.sku} must be a whole number from 1 to ${MAX_QUANTITY}`);
     }
     return { sku: item.sku, quantity: item.quantity };
   });

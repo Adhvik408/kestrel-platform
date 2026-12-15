@@ -4,9 +4,11 @@
 
 import { validateOrder } from "./validate.js";
 
-export async function handleOrder(request, { pricing, ledger, clock }) {
+export async function handleOrder(request, { pricing, ledger, inventory, clock }) {
   const order = validateOrder(request);
   const quote = await pricing.quote(order);
+  // Hold the stock before confirming, so we never confirm an order we cannot ship.
+  await inventory.reserve(order.items);
   const entry = await ledger.confirm({ ...order, quoteId: quote.quoteId, total: quote.total });
   return {
     orderId: order.orderId,
