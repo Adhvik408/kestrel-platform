@@ -1,7 +1,7 @@
 // api-gateway route for POST /orders. Each attempt upstream gets `timeout_ms`; when it runs out the
 // gateway stops waiting for that attempt and sends the request again, up to `max_retries` more times.
-// The upstream protocol has no cancel message, so an attempt the gateway stopped waiting for keeps
-// its place upstream; its late reply is ignored. Every client request gets exactly one response.
+// A reply to an attempt the gateway stopped waiting for is ignored. Every client request gets exactly
+// one response.
 
 export function createGateway({ timers, upstream, config }) {
   const timeoutMs = config.timeout_ms;
